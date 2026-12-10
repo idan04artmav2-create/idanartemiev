@@ -1,16 +1,42 @@
-# This is a sample Python script.
+import os
+from flask import Flask, render_template
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+app = Flask(__name__)
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+@app.route("/")
+def home():
+    return render_template("home.html")
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+
+@app.route("/signup")
+def signup():
+    return render_template("signup.html")
+
+
+@app.route("/login")
+def login():
+    return render_template("login.html")
+
+
+@app.route("/learning")
+def learning():
+    return render_template("learning.html")
+
+
+@app.route("/practice")
+def practice():
+    return render_template("practice.html")
+
+
+@app.route("/recommendations")
+def recommendations():
+    return render_template("Recommendations.html")
+
+
+def main():
+    app.run(port=int(os.environ.get("PORT", 80)))
+
+
+if __name__ == "__main__":
+    main()

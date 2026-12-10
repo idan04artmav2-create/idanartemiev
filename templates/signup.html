@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>הרשמה</title>
+</head>
+<body>
+    <nav>
+        <a href="/">דף הבית</a>
+        <a href="/learning">למידה</a>
+        <a href="/practice">תרגול</a>
+        <a href="/recommendations">המלצות</a>
+        <a href="/signup">הרשמה</a>
+        <a href="/login">כניסה</a>
+    </nav>
+    <h1>הרשמה</h1>
+    <form id="signupForm" onreset="clearNote()">
+        <label>שם משתמש:</label>
+        <input type="text" id="name">
+        <br>
+        <label>סיסמה:</label>
+        <input type="password" id="code">
+        <br>
+        <label>אימות סיסמה:</label>
+        <input type="password" id="again">
+        <br>
+        <label>שם פרטי:</label>
+        <input type="text" id="first">
+        <br>
+        <label>שם משפחה:</label>
+        <input type="text" id="last">
+        <br>
+        <label>דוא"ל:</label>
+        <input type="text" id="mail">
+        <br>
+        <button type="reset">Reset</button>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="note"></p>
+    <script src="{{ url_for('static', filename='signup.js') }}"></script>
+</body>
+</html>

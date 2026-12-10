@@ -1,10 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+  <meta charset="UTF-8">
+  <title>CodeLab - דף הבית</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<h1>HI לךחניננננננננננננננננננ</h1>
+  <nav class="navbar">
+    <a href="{{ url_for('home') }}" class="logo">CodeLab</a>
+    <ul class="nav-center">
+      <li><a href="{{ url_for('home') }}">דף הבית</a></li>
+      <li><a href="{{ url_for('learning') }}">למידה</a></li>
+      <li><a href="{{ url_for('practice') }}">תרגול</a></li>
+      <li><a href="{{ url_for('recommendations') }}">המלצות</a></li>
+      <li><a href="{{ url_for('signup') }}">הרשמה</a></li>
+      <li><a href="{{ url_for('login') }}">כניסה</a></li>
+    </ul>
+    <button type="button" class="logout-btn">התנתקות</button>
+  </nav>
+
+  <div class="content">
+    <h1 class="hero-title">CodeLab</h1>
+    <p class="subtitle">האתר שלכם ללמידת פיתוח אתרים ותכנות מהבסיס.</p>
+    <p class="intro">כאן תוכלו לרכוש ידע בצורה פשוטה ומסודרת, לתרגל, ללמוד ולפתח את המיומנויות שלכם ביצירת קוד.</p>
+    <p class="scroll-hint">לחצו על מלבן כדי לסובב אותו ולקרוא פירוט רחב יותר על הדף.</p>
+    <hr>
+
+    <label class="card">
+      <input type="checkbox">
+      <div class="card-front">
+        <h2>דף למידה</h2>
+        <p>כל מה שצריך כדי להתחיל לכתוב קוד.</p>
+        <p class="hint">לחצו לקבל פירוט רחב יותר.</p>
+      </div>
+      <div class="card-back">
+        <h3>מה לומדים בדף הלמידה?</h3>
+        <p>הדף הזה הוא המקום להתחיל בו. אנחנו מתמקדים בארבע שפות מרכזיות שמהוות את עולם פיתוח האתרים והתכנות:</p>
+        <ul>
+        <li>HTML ו-CSS: הבסיס לבנייה ועיצוב של דפי אינטרנט.</li>
+        <li>JavaScript: השפה שמוסיפה חיים, אינטראקטיביות ולוגיקה לאתרים.</li>
+        <li>Python: שפת התכנות הפופולרית ביותר ונוחה להבנת עקרונות התכנות לעומק.</li>
+        </ul>
+        <p>לכל שפה תמצאו הסברים פשוטים, סרטוני הדרכה שמראים איך הדברים עובדים, לצד דוגמאות קוד ברורות שאפשר ללמוד מהן.</p>
+        <a class="btn" href="{{ url_for('learning') }}">מעבר לדף למידה</a>
+      </div>
+    </label>
+
+    <label class="card">
+      <input type="checkbox">
+      <div class="card-front">
+        <h2>דף תרגול</h2>
+        <p>מתרגלים ומיישמים את מה שלמדנו.</p>
+        <p class="hint">לחצו לקבל פירוט רחב יותר.</p>
+      </div>
+      <div class="card-back">
+        <h3>איך מתרגלים כאן?</h3>
+        <p>כדי להצליח בתכנות, צריך לכתוב קוד בפועל. לכן סידרנו עבורכם אזור תרגול ייעודי.</p>
+        <ul>
+        <li>שאלות ותרגולי קוד: ריכזנו עבורכם מגוון שאלות ותרגילים שתוכלו לנסות לפתור ולתרגל בעצמכם.</li>
+        <li>שיפור החשיבה הלוגית: התרגול יעזור לכם להבין איך לפרק בעיות ולפתור אותן באמצעות קוד.</li>
+        </ul>
+        <a class="btn" href="{{ url_for('practice') }}">מעבר לדף תרגול</a>
+      </div>
+    </label>
+
+    <label class="card">
+      <input type="checkbox">
+      <div class="card-front">
+        <h2>דף המלצות</h2>
+        <p>כלים וטיפים להמשך הדרך.</p>
+        <p class="hint">לחצו לקבל פירוט רחב יותר.</p>
+      </div>
+      <div class="card-back">
+        <h3>מה תמצאו בדף ההמלצות?</h3>
+        <p>כדי להתקדם מתלמידים למפתחים עצמאיים כדאי להכיר את הכלים הנכונים.</p>
+        <ul>
+        <li>סביבות עבודה: המלצות על תוכנות ועורכי קוד שיהפכו את כתיבת הקוד לנוחה ומהירה יותר.</li>
+        <li>טיפים ללמידה: דגשים שיעזרו לכם להתמודד עם שגיאות ולהבין קוד בצורה טובה יותר.</li>
+        </ul>
+        <a class="btn" href="{{ url_for('recommendations') }}">מעבר לדף המלצות</a>
+      </div>
+    </label>
+
+    <label class="card">
+      <input type="checkbox">
+      <div class="card-front">
+        <h2>כניסה והתחברות</h2>
+        <p>ניהול החשבון האישי שלכם באתר.</p>
+        <p class="hint">לחצו לקבל פירוט רחב יותר.</p>
+      </div>
+      <div class="card-back">
+        <h3>למה כדאי להתחבר?</h3>
+        <p>כדי לעבור לכל דף תצטרכו להתחבר, בבקשה כנסו או התחברו אם עוד לא התחברתם לפני.</p>
+        <ul>
+        <li>פיתוח ובטיחות: זה פשוט בשביל לפתח את האתר ולשמור על הבטיחות שלכם.</li>
+        <li>שמירה לעתיד: כך בעתיד זה יוכל לשמור את הפרטים וההתחברויות שלכם לפעם הבאה.</li>
+        </ul>
+        <p class="btn-group">
+          <a class="btn" href="{{ url_for('signup') }}">הרשמה</a>
+          <a class="btn btn-secondary" href="{{ url_for('login') }}">כניסה</a>
+        </p>
+      </div>
+    </label>
+  </div>
 </body>
 </html>
