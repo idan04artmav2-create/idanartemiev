@@ -14,24 +14,30 @@
         <a href="/login">כניסה</a>
     </nav>
     <h1>הרשמה</h1>
-    <form id="signupForm" onreset="clearNote()">
+    <form id="signupForm">
         <label>שם משתמש:</label>
         <input type="text" id="name">
+        <span id="nameError"></span>
         <br>
         <label>סיסמה:</label>
         <input type="password" id="code">
+        <span id="codeError"></span>
         <br>
         <label>אימות סיסמה:</label>
         <input type="password" id="again">
+        <span id="againError"></span>
         <br>
         <label>שם פרטי:</label>
         <input type="text" id="first">
+        <span id="firstError"></span>
         <br>
         <label>שם משפחה:</label>
         <input type="text" id="last">
+        <span id="lastError"></span>
         <br>
         <label>דוא"ל:</label>
         <input type="text" id="mail">
+        <span id="mailError"></span>
         <br>
         <button type="reset">Reset</button>
         <button type="submit">Submit</button>

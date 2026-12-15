@@ -14,12 +14,14 @@
         <a href="/login">כניסה</a>
     </nav>
     <h1>כניסה</h1>
-    <form id="loginForm" onreset="clearNote()">
+    <form id="loginForm">
         <label>שם משתמש:</label>
         <input type="text" id="name">
+        <span id="nameError"></span>
         <br>
         <label>סיסמה:</label>
         <input type="password" id="code">
+        <span id="codeError"></span>
         <br>
         <button type="reset">Reset</button>
         <button type="submit">Submit</button>

@@ -1,63 +1,55 @@
 let form = document.getElementById("loginForm");
 let nameInput = document.getElementById("name");
 let codeInput = document.getElementById("code");
+
+let nameError = document.getElementById("nameError");
+let codeError = document.getElementById("codeError");
 let note = document.getElementById("note");
 
-form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    note.innerText = "";
+function clearAll() {
+    if (nameError) nameError.innerText = "";
+    if (codeError) codeError.innerText = "";
+    if (note) note.innerText = "";
+}
 
-    let name = nameInput.value;
-    let code = codeInput.value;
-
-    if (name == "") {
-        note.innerText = "חובה להזין שם משתמש";
-        return;
-    }
-
-    if (name.length < 4) {
-        note.innerText = "שם משתמש חייב להכיל לפחות 4 תווים";
-        return;
-    }
-
+function getNameError(name) {
+    if (name == "") return "חובה להזין שם משתמש";
+    if (name.length < 4) return "שם משתמש חייב להכיל לפחות 4 תווים";
     if (!/^[A-Za-z0-9]+$/.test(name)) {
-        note.innerText = "שם משתמש יכול להכיל רק אותיות באנגלית ומספרים, בלי רווחים";
-        return;
+        return "שם משתמש יכול להכיל רק אותיות באנגלית ומספרים, בלי רווחים";
     }
+    return "";
+}
 
-    if (code == "") {
-        note.innerText = "חובה להזין סיסמה";
-        return;
-    }
-
+function getCodeError(code) {
+    if (code == "") return "חובה להזין סיסמה";
     if (code.length < 6 || code.length > 12) {
-        note.innerText = "סיסמה חייבת להכיל בין 6 ל-12 תווים";
-        return;
+        return "סיסמה חייבת להכיל בין 6 ל-12 תווים";
     }
-
     if (!/^[\x21-\x7E]+$/.test(code)) {
-        note.innerText = "סיסמה יכולה להכיל רק אותיות באנגלית, מספרים ותווים מיוחדים, בלי רווחים";
-        return;
+        return "סיסמה יכולה להכיל רק אותיות באנגלית, מספרים ותווים מיוחדים, בלי רווחים";
     }
+    if (!/[A-Z]/.test(code)) return "סיסמה חייבת להכיל אות גדולה אחת לפחות";
+    if (!/[0-9]/.test(code)) return "סיסמה חייבת להכיל ספרה אחת לפחות";
+    if (!/[^A-Za-z0-9]/.test(code)) return "סיסמה חייבת להכיל תו מיוחד אחד לפחות";
+    return "";
+}
 
-    if (!/[A-Z]/.test(code)) {
-        note.innerText = "סיסמה חייבת להכיל אות גדולה אחת לפחות";
-        return;
-    }
+if (form) {
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearAll();
 
-    if (!/[0-9]/.test(code)) {
-        note.innerText = "סיסמה חייבת להכיל ספרה אחת לפחות";
-        return;
-    }
+        let nErr = getNameError(nameInput.value);
+        let cErr = getCodeError(codeInput.value);
 
-    if (!/[^A-Za-z0-9]/.test(code)) {
-        note.innerText = "סיסמה חייבת להכיל תו מיוחד אחד לפחות";
-        return;
-    }
+        if (nameError) nameError.innerText = nErr;
+        if (codeError) codeError.innerText = cErr;
 
-    note.innerText = "התחברת בהצלחה";
-});
+        if (!nErr && !cErr && note) {
+            note.innerText = "התחברת בהצלחה";
+        }
+    });
 
-function clearNote() {
-    note.innerText = "";
+    form.addEventListener("reset", clearAll);
 }
